@@ -26,7 +26,6 @@ spec:
           env:
             - name: DATABASE_URL
               value: "sqlite:////data/scoreboard.db"
-            - { name: ERROR_RATE, value: "0.2" }
             - name: ADMIN_TOKEN
               valueFrom:
                 secretKeyRef:
