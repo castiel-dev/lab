@@ -19,7 +19,8 @@ spec:
         fsGroup: 10001
       containers:
         - name: app
-          image: ghcr.io/castiel-dev/lab:66450730f2d7ea2083cfad34571844304b1576f9
+          # pinned by digest: built from main 99158b0 (tag 99158b0bc2472b...)
+          image: ghcr.io/castiel-dev/lab@sha256:130f896f7867c0400d1b0ccd48d45b6ad925c65351f0fbe2a67d966de3efb80f
           ports:
             - name: http
               containerPort: 8000
