@@ -33,7 +33,11 @@ jobs:
     needs: verify
     if: github.event_name == 'push'
     runs-on: ubuntu-latest
-    permissions: { contents: read, packages: write }
+    permissions:
+      contents: read
+      packages: write
+      id-token: write # short-lived identity token for this run
+      attestations: write
     outputs:
       image: ${{ steps.name.outputs.image }}
       digest: ${{ steps.push.outputs.digest }}
@@ -54,3 +58,8 @@ jobs:
           push: true
           tags: ${{ steps.name.outputs.image }}:${{ github.sha }}
           build-args: BUILD_SHA=${{ github.sha }}
+      - uses: actions/attest@v4
+        with:
+          subject-name: ${{ steps.name.outputs.image }}
+          subject-digest: ${{ steps.push.outputs.digest }}
+          push-to-registry: true
